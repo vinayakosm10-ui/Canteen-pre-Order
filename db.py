@@ -1,10 +1,14 @@
 import os
 import mysql.connector
+import streamlit as st
+
+st.secrets.load_if_toml_exists()
 
 def get_conn():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
+        host=os.getenv("DB_HOST", "localhost"),
+        port=int(os.getenv("DB_PORT", "3306")),
+        user=os.getenv("DB_USER", "root"),
         password=os.getenv("DB_PASSWORD", ""),
         database="mini_order",
     )
